@@ -1,0 +1,46 @@
+CYBER LIABILITY INSURANCE POLICY
+Carrier: AIG Specialty Insurance
+Policy Number: CYB-2024-ACME-001
+Insured: ACME Cloud Solutions, Inc.
+Policy Period: January 1, 2024 – December 31, 2024
+Aggregate Limit: $10,000,000 USD
+Retention (Deductible): $250,000 USD
+
+SECTION 1 — COVERAGE GRANTS
+
+1.1 RANSOMWARE RESPONSE COVERAGE
+This policy covers reasonable and necessary costs incurred in response to a ransomware event, including: forensic investigation, system restoration, business interruption losses, and crisis management. Ransom payments are covered up to $2,000,000 subject to law enforcement notification requirements.
+
+1.2 DATA BREACH LIABILITY
+Covers third-party claims arising from unauthorized access to personally identifiable information (PII) or protected health information (PHI), including notification costs, credit monitoring, and regulatory defense costs.
+
+1.3 BUSINESS INTERRUPTION
+Covers loss of net income and continuing operating expenses during the period of restoration, commencing after a 12-hour waiting period. Maximum indemnification period: 180 days.
+
+1.4 CYBER EXTORTION
+Coverage for extortion threats demanding payment to prevent publication of stolen data, up to $3,000,000.
+
+SECTION 2 — EXCLUSIONS
+
+2.1 UNPATCHED SYSTEMS EXCLUSION
+This policy does not cover losses arising directly or indirectly from the exploitation of a known vulnerability for which a vendor-supplied patch or workaround was publicly available for more than 90 days prior to the incident date.
+
+2.2 WAR AND NATION-STATE EXCLUSION
+Losses attributable to acts of war, cyber warfare, or attacks sponsored by or attributed to a sovereign nation-state are excluded from coverage.
+
+2.3 INTENTIONAL ACTS
+Any loss resulting from intentional, fraudulent, dishonest, or criminal acts committed by any insured or insured's employee acting with intent to cause harm.
+
+2.4 INFRASTRUCTURE EXCLUSION
+Losses affecting physical infrastructure including power grids, water systems, or physical plant equipment are not covered under this policy.
+
+SECTION 3 — CONDITIONS
+
+3.1 REPORTING REQUIREMENT
+Insured must report any cyber incident to AIG within 72 hours of discovery. Failure to report within this window may result in claim denial.
+
+3.2 LAW ENFORCEMENT COOPERATION
+For ransomware events exceeding $500,000, insured must notify the FBI Cyber Division and cooperate with any resulting investigation as a condition of coverage.
+
+3.3 SECURITY STANDARDS
+Insured must maintain reasonable security practices including: multi-factor authentication on all privileged accounts, endpoint detection and response (EDR) on all managed endpoints, and annual penetration testing.

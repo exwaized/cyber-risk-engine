@@ -1,0 +1,58 @@
+CYBER INSURANCE POLICY — RANSOMWARE RESPONSE
+Carrier: Chubb Global Risk Advisors
+Policy Number: CYB-2024-BOLT-002
+Insured: Bolt Payment Gateway Inc.
+Policy Period: March 1, 2024 – February 28, 2025
+Aggregate Limit: $5,000,000 USD
+Retention (Deductible): $100,000 USD
+
+SECTION 1 — RANSOMWARE RESPONSE COVERAGE
+
+1.1 COVERED EVENTS
+This policy responds to ransomware events defined as the intentional deployment of malicious encryption software that renders the insured's computer systems inaccessible, accompanied by a demand for payment to restore access.
+
+1.2 COVERED COSTS
+- Ransom negotiation and payment facilitation (subject to OFAC screening)
+- Decryption key verification and system restoration
+- Business interruption losses (12-hour waiting period; 90-day maximum indemnification)
+- Crisis communications and reputation management
+- Legal and regulatory response costs
+
+1.3 RANSOM PAYMENT SUB-LIMIT
+Ransom payments covered up to $2,000,000. Insured must engage Chubb-approved cyber incident response firm prior to any payment.
+
+SECTION 2 — SUPPLY CHAIN COVERAGE
+
+2.1 THIRD-PARTY SOFTWARE EVENTS
+Coverage is extended to losses arising from malicious code introduced through the insured's software supply chain, provided:
+(a) The insured did not have actual knowledge of the compromise prior to the event
+(b) The insured maintains a software bill of materials (SBOM) for all critical dependencies
+(c) The compromised component was part of a commercially distributed package
+
+2.2 SUB-LIMIT
+Supply chain events subject to a $2,000,000 sub-limit within the aggregate policy limit.
+
+SECTION 3 — EXCLUSIONS
+
+3.1 CRYPTOCURRENCY AND SANCTIONS
+This policy does not cover ransom payments to individuals or entities on OFAC sanctioned lists. Payments made in violation of applicable sanctions laws are not covered.
+
+3.2 NATION-STATE EXCLUSION
+Any attack attributed by a competent authority or mutually agreed cybersecurity firm to a nation-state actor or state-sponsored group is excluded from all coverages.
+
+3.3 UNPATCHED CRITICAL VULNERABILITIES
+Losses arising from exploitation of a vulnerability rated CVSS ≥ 9.0 for which a vendor patch was available more than 30 days prior to the incident are excluded.
+
+3.4 FRAUDULENT INSTRUCTION EXCLUSION
+Losses arising from social engineering, fraudulent wire transfer instructions, or business email compromise are excluded from this policy (covered under separate crime policy).
+
+SECTION 4 — CONDITIONS
+
+4.1 MFA REQUIREMENT
+Coverage is conditional upon multi-factor authentication being enforced on all: (a) remote access (VPN, RDP), (b) email platforms, (c) privileged administrative accounts. Failure to maintain MFA may result in a 25% co-insurance penalty applied to covered claims.
+
+4.2 INCIDENT RESPONSE PANEL
+Insured must engage Chubb's pre-approved incident response panel (Mandiant, CrowdStrike, or Palo Alto Unit 42) within 24 hours of declaring a cyber event.
+
+4.3 REPORTING WINDOW
+Cyber events must be reported to Chubb within 48 hours of discovery. Late reporting may result in claim reduction proportionate to prejudice suffered.

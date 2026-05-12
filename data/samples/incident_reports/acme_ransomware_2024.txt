@@ -1,0 +1,45 @@
+CYBER INCIDENT REPORT — ACME CLOUD SOLUTIONS
+Classification: Confidential
+Date: 2024-03-15
+Report ID: INC-2024-0312
+
+EXECUTIVE SUMMARY
+On March 12, 2024, ACME Cloud Solutions suffered a ransomware attack attributed to the LockBit 3.0 threat actor group. The attackers gained initial access via a phishing email targeting an IT administrator, then escalated privileges using a known vulnerability in the VPN concentrator (CVE-2023-20269). Within 6 hours, the attackers had encrypted critical ERP databases and exfiltrated approximately 2.4 TB of operational data.
+
+ATTACK TIMELINE
+- 02:14 UTC: Initial phishing email delivered to admin@acme-cloud.com
+- 03:47 UTC: VPN credential harvested; attacker connects from IP 185.220.101.x (Tor exit node)
+- 05:12 UTC: Lateral movement detected across internal network segments
+- 07:33 UTC: Ransomware payload deployed to 47 Windows servers
+- 08:01 UTC: ERP Core System (SAP) encrypted; Finance and Operations offline
+- 09:15 UTC: Ransom note discovered demanding $2.3M in Monero
+- 11:00 UTC: Incident response team engaged; network segmentation initiated
+
+SYSTEMS AFFECTED
+Primary: ERP Core System, Payment Processing App, Identity & Access Management
+Secondary: Business Analytics Platform, Supply Chain Portal, Backup & DR System
+Tertiary: Internal Communications, ML Model Serving
+
+FINANCIAL IMPACT (PRELIMINARY)
+Estimated downtime loss: $3.2M (based on $150,000/hour × 21 hours)
+Data recovery costs: $850,000
+Legal and notification costs: $420,000
+Regulatory exposure (GDPR): $1.8M–$4.2M
+Total preliminary estimate: $6.27M–$8.67M
+
+INSURANCE STATUS
+Cyber liability policy (AIG, $10M limit): Claim filed. Adjuster reviewing.
+Exclusion concern: Policy excludes "failure to maintain security patches." CVE-2023-20269 patch available since October 2023 — 5 months prior to incident.
+
+MITRE ATT&CK MAPPING
+T1566.001: Spearphishing Attachment (Initial Access)
+T1078: Valid Accounts (Privilege Escalation)
+T1021.001: Remote Desktop Protocol (Lateral Movement)
+T1486: Data Encrypted for Impact (Impact)
+T1041: Exfiltration Over C2 Channel (Exfiltration)
+
+RECOMMENDATIONS
+1. Immediate: Patch all systems for CVE-2023-20269 and enable MFA on VPN
+2. Short-term: Deploy EDR solution across all endpoints within 30 days
+3. Medium-term: Implement zero-trust network segmentation
+4. Long-term: Conduct vendor security assessments for all Tier 1 and Tier 2 suppliers

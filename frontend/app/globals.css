@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+  background: #090e1a;
+  color: #e2eaf5;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #090e1a; }
+::-webkit-scrollbar-thumb { background: #1e2d45; border-radius: 3px; }
+
+/* React Flow overrides */
+.react-flow__background { background: #090e1a; }
+.react-flow__edge-path { stroke: #1e2d45; }
+.react-flow__controls { background: #0f1829; border: 1px solid #1e2d45; }
+.react-flow__controls-button { background: #0f1829; border-color: #1e2d45; color: #e2eaf5; }

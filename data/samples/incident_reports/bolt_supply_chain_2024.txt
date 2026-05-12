@@ -1,0 +1,44 @@
+CYBER INCIDENT REPORT — BOLT PAYMENT GATEWAY
+Classification: Confidential
+Date: 2024-06-02
+Report ID: INC-2024-0601
+
+EXECUTIVE SUMMARY
+On June 1, 2024, Bolt Payment Gateway disclosed a supply chain compromise affecting its core payment processing SDK (bolt-sdk v3.4.1 through v3.7.0). A malicious actor inserted obfuscated code into the build pipeline via a compromised CI/CD credential. The malicious SDK version was distributed to approximately 1,200 downstream merchant integrations. The payload exfiltrated partial card data (last 4 digits, expiry, masked PAN) to an attacker-controlled endpoint for an estimated 18-day window before detection.
+
+ATTACK VECTOR
+The attacker compromised a contractor's GitHub account (no MFA enforced) and merged a malicious pull request that modified the payment tokenization module. The CI/CD pipeline (Jenkins) automatically built and published the tampered SDK to npm without additional code review gates.
+
+AFFECTED VERSIONS
+- bolt-sdk 3.4.1 through 3.7.0 (published 2024-05-14 through 2024-05-31)
+- Estimated 1,200 merchants affected globally
+- Estimated transactions processed with compromised SDK: 4.7 million
+
+REGULATORY EXPOSURE
+PCI-DSS: Card data exfiltration triggers mandatory forensic investigation and potential fine of $5,000–$100,000/month plus card brand penalties.
+SEC Regulation S-K Item 1.05: Material cybersecurity incident disclosure required within 4 business days of materiality determination.
+GDPR (EU merchants): Notification to supervisory authorities required within 72 hours for affected EU cardholders.
+
+FINANCIAL IMPACT (PRELIMINARY)
+PCI card replacement costs (issuers): $2.1M–$4.8M
+Merchant compensation fund: $1.5M
+Legal and regulatory defense: $800K
+Brand/reputational: unquantified
+Estimated total exposure: $4.4M–$7.1M
+
+INSURANCE ANALYSIS
+Cyber liability policy (Chubb, $5M limit): Under review. Policy covers "unauthorized access to data." Adjuster questioning whether supply chain compromise qualifies vs. direct breach. Nation-state attribution (unconfirmed) would trigger war exclusion.
+E&O policy (Beazley, $3M limit): Potentially applicable for merchant claims of negligent software distribution.
+
+MITRE ATT&CK MAPPING
+T1195.002: Compromise Software Supply Chain
+T1078.004: Cloud Accounts (CI/CD credential abuse)
+T1020: Automated Exfiltration
+T1071.001: Application Layer Protocol (HTTPS C2)
+
+REMEDIATION STEPS TAKEN
+1. Yanked compromised SDK versions from npm registry
+2. Forced re-authentication of all CI/CD pipeline credentials
+3. Implemented mandatory code signing for all published packages
+4. Engaged Mandiant for forensic investigation
+5. Notified all affected merchants via secure channel

@@ -1,0 +1,48 @@
+CYBER INCIDENT REPORT — NEXUS IDENTITY PROVIDER
+Classification: Restricted
+Date: 2024-09-10
+Report ID: INC-2024-0908
+
+EXECUTIVE SUMMARY
+On September 8, 2024, Nexus Identity Provider suffered an OAuth token signing key compromise. An attacker obtained the RSA-2048 private key used to sign SAML assertions and OAuth 2.0 access tokens. Using forged tokens, the attacker impersonated privileged users across all enterprise customers using Nexus for Single Sign-On (SSO). The attacker maintained persistent access for approximately 72 hours before anomalous access patterns triggered automated alerts.
+
+SCOPE
+- 847 enterprise customer tenants affected
+- Estimated 12,000 individual user accounts impersonated
+- Data accessed: user profile data, authentication logs, SCIM-provisioned directory data
+- PII classification: names, email addresses, department, job title, phone numbers
+
+INITIAL ACCESS VECTOR
+Post-incident forensics indicate the signing key was extracted via a memory disclosure vulnerability in Nexus's Hardware Security Module (HSM) management API (CVE-2024-31337, CVSS 9.1). The vulnerability was disclosed by the vendor 14 days before exploitation. Nexus had not yet applied the patch.
+
+DOWNSTREAM IMPACT
+All applications using Nexus SSO were exposed during the 72-hour window:
+- Applications depending on app_iam for authentication lost token integrity
+- CRM Platform (app_crm): customer records potentially read
+- Payment Processing (app_payments): privileged service accounts accessed
+- HR Information System (app_hr): employee records accessed
+
+GDPR ASSESSMENT
+The breach affects EU data subjects (estimated 34% of affected accounts).
+Article 33 notification to lead supervisory authority: mandatory within 72 hours of awareness.
+Article 34 notification to affected individuals: required if high risk to rights and freedoms.
+Maximum penalty exposure: 4% of global annual turnover.
+
+FINANCIAL IMPACT
+Incident response and forensics: $1.2M
+Customer notification and credit monitoring (12,000 individuals): $480K
+GDPR regulatory fines (estimated): $3.5M–$8.2M
+Customer SLA credits and churn: $2.1M
+Total estimated exposure: $7.3M–$12.0M
+
+MITRE ATT&CK MAPPING
+T1552.004: Private Keys (Credential Access)
+T1134.001: Token Impersonation/Theft
+T1078: Valid Accounts (using forged tokens)
+T1213: Data from Information Repositories
+
+LESSONS LEARNED
+1. HSM management APIs must be isolated from internet-accessible networks
+2. Patch SLAs for CVSS ≥9.0 vulnerabilities must be ≤7 days
+3. Token signing key rotation must be automated and testable
+4. Cross-tenant anomaly detection gaps allowed 72-hour dwell time
