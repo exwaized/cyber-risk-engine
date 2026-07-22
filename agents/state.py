@@ -39,3 +39,11 @@ class AgentState(TypedDict):
 
     # Meta
     errors: list[str]
+    needed_specialists: list[str]      # supervisor's execution plan for this query
+    completed_specialists: list[str]   # what's already run and validated
+    confidence_scores: dict[str, float]  # per-specialist output quality score
+    retry_counts: dict[str, int]       # tracks retries to enforce max-retry cap
+    iteration: int                     # loop guard — supervisor turn counter
+    requires_human_review: bool        # blast-radius escalation flag
+    supervisor_reasoning: str          # audit trail of every routing decision
+    next_node: str                     # supervisor writes here; conditional edge reads it
