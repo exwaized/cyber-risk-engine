@@ -176,6 +176,11 @@ async def run_propagation_workflow(request: QueryRequest) -> QueryResponse:
         specialists_run=final_state.get("completed_specialists"),
         errors=len(final_state.get("errors", [])),
     )
+    logger.info(
+        "workflow.specialists_invoked",
+        count=len(final_state.get("completed_specialists", [])),
+        specialists=final_state.get("completed_specialists"),
+    )
 
     return QueryResponse(
         run_id=run_id,
