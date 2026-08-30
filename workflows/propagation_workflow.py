@@ -68,11 +68,6 @@ async def human_review_node(state: AgentState) -> AgentState:
     return {**state, "requires_human_review": False}
 
 
-def _route_after_human_review(state: AgentState) -> str:
-    """After human review node runs (analyst approved), return to supervisor to continue."""
-    return "supervisor"
-
-
 def _build_graph() -> StateGraph:
     g = StateGraph(AgentState)
 
