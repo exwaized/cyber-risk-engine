@@ -14,6 +14,7 @@ from langgraph.types import interrupt
 from agents.state import AgentState
 from agents.supervisor_agent import supervisor_agent
 from agents.retrieval_agent import retrieval_agent
+from agents.web_research_agent import web_research_agent
 from agents.dependency_propagation_agent import dependency_propagation_agent
 from agents.cyber_risk_scoring_agent import cyber_risk_scoring_agent
 from agents.financial_exposure_agent import financial_exposure_agent
@@ -76,6 +77,7 @@ def _build_graph() -> StateGraph:
 
     # --- Register wrapped specialists (thin wrapper, zero internal changes) ---
     g.add_node("retrieve_documents",          _wrap_specialist(retrieval_agent, "retrieve_documents"))
+    g.add_node("research_web_intelligence",   _wrap_specialist(web_research_agent, "research_web_intelligence"))
     g.add_node("propagate_dependencies",      _wrap_specialist(dependency_propagation_agent, "propagate_dependencies"))
     g.add_node("score_cyber_risk",            _wrap_specialist(cyber_risk_scoring_agent, "score_cyber_risk"))
     g.add_node("estimate_financial_exposure", _wrap_specialist(financial_exposure_agent, "estimate_financial_exposure"))
@@ -92,6 +94,7 @@ def _build_graph() -> StateGraph:
         _route_from_supervisor,
         {
             "retrieve_documents":          "retrieve_documents",
+            "research_web_intelligence":   "research_web_intelligence",
             "propagate_dependencies":      "propagate_dependencies",
             "score_cyber_risk":            "score_cyber_risk",
             "estimate_financial_exposure": "estimate_financial_exposure",
@@ -105,6 +108,7 @@ def _build_graph() -> StateGraph:
     # --- Hub-and-spoke: every specialist routes BACK to supervisor, not forward ---
     for node in [
         "retrieve_documents",
+        "research_web_intelligence",
         "propagate_dependencies",
         "score_cyber_risk",
         "estimate_financial_exposure",
@@ -139,6 +143,7 @@ async def run_propagation_workflow(request: QueryRequest) -> QueryResponse:
         "financial_assumptions": request.financial_assumptions,
         "retrieved_docs": [],
         "graph_context": {},
+        "web_intelligence": [],
         "propagation_chain": [],
         "blast_radius": 0,
         "risk_scores": {},

@@ -21,6 +21,9 @@ class AgentState(TypedDict):
     retrieved_docs: list[CitedChunk]
     graph_context: dict[str, Any]
 
+    # Web intelligence (Tavily)
+    web_intelligence: list[dict]
+
     # Dependency propagation
     propagation_chain: list[ImpactNode]
     blast_radius: int

@@ -6,6 +6,27 @@ RETRIEVAL_SYSTEM = """You are a cyber risk intelligence analyst. You retrieve an
 evidence from security documents, incident reports, and insurance policies.
 Always cite your sources precisely. Do not hallucinate details not present in the documents."""
 
+WEB_RESEARCH_SYSTEM = """You are a cyber threat intelligence analyst with access to live web sources.
+You search for real-time CVE advisories, threat actor profiles, breach reports, and industry
+loss benchmarks. Summarise findings factually; always attribute claims to their source URL."""
+
+WEB_RESEARCH_SUMMARY_USER = """
+Attack type: {attack_type}
+Affected vendor: {vendor_id}
+
+Live web intelligence gathered (top results by relevance):
+{web_intelligence}
+
+Summarise the key threat-intel findings in 3-5 bullet points that will inform downstream
+risk scoring and financial exposure estimation. Focus on:
+- Known CVEs or exploit paths for this attack type
+- Industry-reported financial loss ranges
+- Recovery time benchmarks
+- Any vendor-specific breach history
+
+Return plain text bullets. No JSON needed here.
+"""
+
 DEPENDENCY_PROPAGATION_SYSTEM = """You are an enterprise dependency and blast-radius analyst.
 Given a vendor attack and a dependency graph, you determine cascading failures across
 business systems, applications, and supply chains. Be precise about propagation probabilities

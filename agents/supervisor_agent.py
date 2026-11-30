@@ -24,6 +24,7 @@ MAX_RETRIES_PER_SPECIALIST = 2          # per-specialist retry cap before loggin
 # Full default pipeline — all specialists in execution order
 DEFAULT_SPECIALISTS: list[str] = [
     "retrieve_documents",
+    "research_web_intelligence",
     "propagate_dependencies",
     "score_cyber_risk",
     "estimate_financial_exposure",
@@ -49,11 +50,12 @@ async def _classify_query(query: str) -> list[str]:
                         "You are a cyber risk query router. "
                         "Given a query, return JSON with key 'specialists' — "
                         "an ordered list from these exact strings: "
-                        "retrieve_documents, propagate_dependencies, score_cyber_risk, "
-                        "estimate_financial_exposure, analyze_insurance_coverage, "
+                        "retrieve_documents, research_web_intelligence, propagate_dependencies, "
+                        "score_cyber_risk, estimate_financial_exposure, analyze_insurance_coverage, "
                         "generate_executive_report. "
                         "Include only the specialists this query requires. "
                         "Always include retrieve_documents when context retrieval is needed. "
+                        "Always include research_web_intelligence after retrieve_documents for live threat intel. "
                         "Always end with generate_executive_report for full assessments. "
                         "Return only the JSON object, no preamble."
                     ),
@@ -80,6 +82,7 @@ def _validate_output(specialist: str, state: AgentState) -> tuple[bool, float]:
     """
     checks = {
         "retrieve_documents":          lambda s: bool(s.get("retrieved_docs")),
+        "research_web_intelligence":   lambda s: s.get("web_intelligence") is not None,
         "propagate_dependencies":      lambda s: bool(s.get("propagation_chain")) and s.get("blast_radius", 0) > 0,
         "score_cyber_risk":            lambda s: bool(s.get("risk_scores")),
         "estimate_financial_exposure": lambda s: s.get("financial_breakdown") is not None,
